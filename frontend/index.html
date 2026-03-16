@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Convert PDF mockups into production-ready websites using AI agents." />
+  <title>PDF → Website Generator</title>
+  <link rel="stylesheet" href="/frontend/style.css" />
+</head>
+
+<body>
+
+  <!-- ─── Header ──────────────────────────────────────────── -->
+  <header class="app-header">
+    <h1>📄 PDF → Website Generator</h1>
+    <span class="status-badge" id="statusBadge">
+      <span class="dot"></span>
+      <span id="statusText">Ready</span>
+    </span>
+  </header>
+
+  <!-- ─── Main Grid ───────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- ─ Left Sidebar ─ -->
+    <aside class="sidebar">
+
+      <!-- PDF Upload -->
+      <div class="panel animate-in">
+        <div class="panel-title"><span class="icon">📤</span> Upload PDF Template</div>
+        <div class="drop-zone" id="pdfDropZone">
+          <div class="dz-icon">📄</div>
+          <div class="dz-label">Drag & drop PDF here</div>
+          <div class="dz-hint">or click to browse · max 50 MB</div>
+          <input type="file" id="pdfInput" accept=".pdf" />
+        </div>
+        <div id="pdfFileName" style="margin-top:10px;font-size:0.82rem;color:var(--text-secondary);"></div>
+        <button class="btn btn-primary" id="generateBtn" style="margin-top:12px;width:100%;" disabled>
+          ⚡ Generate Website
+        </button>
+      </div>
+
+      <!-- Asset Manager -->
+      <div class="panel animate-in" style="animation-delay:0.1s;">
+        <div class="panel-title"><span class="icon">🖼️</span> Assets Folder</div>
+        <div class="asset-grid" id="assetGrid">
+          <!-- thumbnails injected by JS -->
+        </div>
+        <label class="asset-upload-btn" for="assetInput">
+          ➕ Upload Images
+          <input type="file" id="assetInput" accept="image/*" multiple hidden />
+        </label>
+      </div>
+
+    </aside>
+
+    <!-- ─ Right Main Content ─ -->
+    <section class="main-content">
+
+      <!-- Progress -->
+      <div class="panel animate-in" style="animation-delay:0.15s;">
+        <div class="panel-title"><span class="icon">⏳</span> Pipeline Progress</div>
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-step" id="progressStep">Waiting for upload…</span>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Confidence + Model badge -->
+        <div class="confidence-meter" id="confidenceMeter" style="margin-top:14px;">
+          <div class="confidence-ring">
+            <svg viewBox="0 0 60 60" width="56" height="56">
+              <circle class="bg" cx="30" cy="30" r="25" />
+              <circle class="fg" id="confRing" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157" />
+            </svg>
+            <div class="confidence-value" id="confValue">—</div>
+          </div>
+          <div>
+            <div class="confidence-label">Confidence Score</div>
+          </div>
+          <span class="model-badge hidden" id="modelBadge"></span>
+        </div>
+      </div>
+
+      <!-- Generation Log (terminal) -->
+      <div class="panel animate-in" style="animation-delay:0.2s;">
+        <div class="panel-title"><span class="icon">🖥️</span> Generation Log</div>
+        <div class="log-container" id="logContainer">
+          <div class="log-line info"><span class="timestamp">[system]</span> Waiting for PDF upload…</div>
+        </div>
+      </div>
+
+      <!-- Match Report Table -->
+      <div class="panel animate-in" style="animation-delay:0.25s;">
+        <div class="panel-title"><span class="icon">🔍</span> Asset Match Report</div>
+        <div style="max-height:220px;overflow-y:auto;">
+          <table class="match-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Matched Asset</th>
+                <th>Score</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody id="matchBody">
+              <tr>
+                <td colspan="4" style="color:var(--text-muted);text-align:center;padding:20px;">No matches yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─ Bottom: Preview + Downloads ─ -->
+    <div class="bottom-panel">
+      <div class="panel animate-in" style="animation-delay:0.3s;">
+        <div class="panel-title">
+          <span class="left"><span class="icon">👁️</span> Live Preview</span>
+          <button class="btn-open-tab" id="openPreviewBtn" title="Open in New Tab">↗</button>
+        </div>
+        <iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+      <div class="download-bar" id="downloadBar">
+        <button class="btn btn-ghost" id="dlHTML" disabled>⬇ HTML</button>
+        <button class="btn btn-ghost" id="dlCSS" disabled>⬇ CSS</button>
+        <button class="btn btn-ghost" id="dlJS" disabled>⬇ JS</button>
+        <button class="btn btn-primary" id="dlZIP" disabled>📦 Download ZIP</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/frontend/app.js"></script>
+</body>
+
+</html>
